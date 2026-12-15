@@ -12,10 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      
+      - name: Find and extract project ZIP
         run: |
+          ZIP_FILE=$(find . -type f -name '*.zip' | head -n 1)
+          echo "Found ZIP: $ZIP_FILE"
+          test -n "$ZIP_FILE"
           mkdir project
-          unzip -o My_Room_Manager_New_Project.zip -d project
+          unzip -o "$ZIP_FILE" -d project
+
 
       - uses: actions/setup-java@v4
         with:
